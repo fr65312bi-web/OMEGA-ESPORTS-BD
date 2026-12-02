@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050912">
+<title>OMEGA ESPORTS BD</title>
+<link rel="icon" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#050912;--card:#0e1628;--line:#1c2a48;--blue:#2f7bff;--fg:#f1f5ff;--mut:#8fa0c4}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(120% 70% at 50% 0%,#0d1f48 0%,var(--bg) 60%);color:var(--fg);font-family:system-ui,-apple-system,"Noto Sans Bengali","Hind Siliguri",sans-serif;display:flex;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.logo{width:168px;height:168px;border-radius:36px;box-shadow:0 0 0 1px var(--line),0 18px 60px rgba(47,123,255,.35)}
+h1{font-size:23px;line-height:1.45;font-weight:800}
+p{color:var(--mut);font-size:15px;line-height:1.7}
+.dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#2f7bff,#1b4fd6);color:#fff;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(47,123,255,.4)}
+.dl:disabled{opacity:.5;box-shadow:none}
+.dl:focus-visible,.web:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.web{color:var(--mut);font-size:14px;text-decoration:underline}
+.ver{font-size:12px;color:#5d6d92}
+.soc{display:flex;gap:10px;justify-content:center}
+.soc a{width:42px;height:42px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--fg);text-decoration:none;font-size:13px;font-weight:700}
+.soc a.h{display:none}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="OMEGA ESPORTS BD">
+  <h1>আমাদের টুর্নামেন্ট অ্যাপটি ইনস্টল করে নিন</h1>
+  <p>ম্যাচ জয়েন, ডায়মন্ড টপ-আপ আর ইনস্ট্যান্ট নোটিফিকেশন, সব এক অ্যাপে।</p>
+  <button class="dl" id="dl" type="button" disabled>অ্যাপ ডাউনলোড</button>
+  <a class="web" href="/">ডাউনলোড না করে ওয়েবসাইটে খেলুন</a>
+  <div class="soc">
+    <a id="s-telegram" class="h" href="#" rel="noopener" aria-label="Telegram">TG</a>
+    <a id="s-facebook" class="h" href="#" rel="noopener" aria-label="Facebook">FB</a>
+    <a id="s-youtube" class="h" href="#" rel="noopener" aria-label="YouTube">YT</a>
+    <a id="s-whatsapp" class="h" href="#" rel="noopener" aria-label="WhatsApp">WA</a>
+  </div>
+  <div class="ver">OMEGA ESPORTS BD APK v1</div>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+const app = initializeApp({
+  apiKey: "AIzaSyCFm9nSZ86rp9wzcx0bnLaD7nsr8cyaKa8",
+  authDomain: "game-zone-pro-909eb.firebaseapp.com",
+  databaseURL: "https://game-zone-pro-909eb-default-rtdb.firebaseio.com",
+  projectId: "game-zone-pro-909eb",
+  appId: "1:417754681169:web:f6f36292054e44c2764d70"
+});
+const ok = u => /^https?:\/\//i.test((u || '').trim());
+const btn = document.getElementById('dl');
+try {
+  const d = (await get(ref(getDatabase(app), 'app_settings'))).val() || {};
+  if (ok(d.apk_link)) {
+    btn.disabled = false;
+    btn.onclick = () => { const a = document.createElement('a'); a.href = d.apk_link.trim(); a.setAttribute('download', ''); document.body.appendChild(a); a.click(); a.remove(); };
+  } else { btn.textContent = 'শীঘ্রই আসছে'; }
+  [['telegram', d.telegram_link], ['facebook', d.facebook_link], ['youtube', d.youtube_link], ['whatsapp', d.whatsapp_link]].forEach(([k, u]) => {
+    const a = document.getElementById('s-' + k);
+    if (ok(u)) { a.href = u.trim(); a.classList.remove('h'); }
+  });
+} catch (e) { btn.textContent = 'পরে চেষ্টা করুন'; }
+</script>
+</body>
+</html>
